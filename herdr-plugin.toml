@@ -24,3 +24,11 @@ placement = "popup"
 width = "60%"
 height = 9
 command = ["scripts/ask.sh"]
+
+[[panes]]
+id = "agent"
+title = "Send to agent"
+placement = "popup"
+width = "60%"
+height = 10
+command = ["scripts/pick-agent.sh"]
