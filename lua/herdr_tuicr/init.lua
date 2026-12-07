@@ -115,7 +115,7 @@ local function sessions(root)
   return list
 end
 
--- a review pane's state file (scripts/review.sh): agent, errfile, root, all, plus slug
+-- a review pane's state file (scripts/review.sh): agent, errfile, root, plus slug
 local function read_state(file)
   local lines = readfile(file)
   if not lines then

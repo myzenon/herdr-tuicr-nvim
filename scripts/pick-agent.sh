@@ -2,6 +2,7 @@
 # Popup: pick the agent to send a review to (when the workspace has several), then send.
 # The choice is remembered for the review by send.sh.
 herdr="${HERDR_BIN_PATH:-herdr}"
+command -v fzf >/dev/null || { "$herdr" notification show herdr-tuicr-nvim --body "fzf is not installed (needed to pick an agent)"; exit 1; }
 tabs=$("$herdr" tab list 2>/dev/null || echo '{}')
 list=$("$herdr" agent list 2>/dev/null | jq -r --arg w "$REVIEW_WORKSPACE" --argjson tabs "$tabs" '
   ($tabs.result.tabs // [] | map({(.tab_id): .label}) | add // {}) as $label

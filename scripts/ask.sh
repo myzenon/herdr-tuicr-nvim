@@ -6,8 +6,14 @@
 herdr="${HERDR_BIN_PATH:-herdr}"
 agent="$REVIEW_AGENT"
 cd -- "$REVIEW_CWD" 2>/dev/null || true
+# read -n1 reads characters, not bytes, only in a UTF-8 locale
+[ -z "${LC_ALL:-}${LC_CTYPE:-}${LANG:-}" ] && export LC_ALL=C.UTF-8
 
-text="${PWD/#$HOME/\~}" # prefilled: the agent's folder
+# /home/me/x <-> ~/x (only at a path boundary)
+tilde() { case "$1" in "$HOME") echo "~" ;; "$HOME"/*) echo "~${1#"$HOME"}" ;; *) echo "$1" ;; esac; }
+untilde() { case "$1" in "~") echo "$HOME" ;; "~/"*) echo "$HOME/${1#"~/"}" ;; *) echo "$1" ;; esac; }
+
+text=$(tilde "$PWD") # prefilled: the agent's folder
 cur=${#text}            # cursor position in text
 err=""
 
@@ -57,7 +63,8 @@ draw() {
 }
 
 complete_dir() {
-  local typed="${text/#\~/$HOME}" matches common m
+  local typed matches common m
+  typed=$(untilde "$text")
   mapfile -t matches < <(compgen -d -- "$typed")
   ((${#matches[@]} == 0)) && return
   if ((${#matches[@]} == 1)); then
@@ -68,18 +75,20 @@ complete_dir() {
       while [ "${m#"$common"}" = "$m" ]; do common="${common%?}"; done
     done
   fi
-  [[ "$text" == "~"* ]] && common="${common/#$HOME/\~}"
+  [[ "$text" == "~"* ]] && common=$(tilde "$common")
   text="$common" cur=${#text}
 }
 
 submit() {
-  local dir="${text/#\~/$HOME}" target
-  target="$PWD"
+  local dir target new
+  dir=$(untilde "$text") target="$PWD"
   [ -n "$dir" ] && target=$(cd -- "$dir" 2>/dev/null && pwd)
   if [ -z "$target" ]; then err="Folder not found"; return 1; fi
   if ! git -C "$target" rev-parse --git-dir >/dev/null 2>&1; then err="Not a git repo"; return 1; fi
+  new=$("$herdr" pane split --pane "$agent" --direction right --cwd "$target" --focus 2>/dev/null |
+    jq -r '.result.pane.pane_id // empty')
+  if [ -z "$new" ]; then err="Could not open a split beside the agent"; return 1; fi
   cleanup
-  new=$("$herdr" pane split --pane "$agent" --direction right --cwd "$target" --focus | jq -r '.result.pane.pane_id')
   "$herdr" pane run "$new" "bash $(printf '%q' "$HERDR_PLUGIN_ROOT/scripts/review.sh") $(printf '%q' "$agent")" >/dev/null
   exit 0
 }
@@ -132,6 +141,8 @@ while :; do
         "[H") cur=0 ;;
         "[F") cur=${#text} ;;
         "[3") IFS= read -rsn1 -t 0.03 _; text="${text:0:cur}${text:cur+1}" ;; # Delete
+        "["*) # any other key sequence (PgUp, Ctrl+Left, F5…): skip the rest of it
+          [[ "${seq:1}" == [@-~] ]] || while IFS= read -rsn1 -t 0.03 c && [[ "$c" != [@-~] ]]; do :; done ;;
       esac ;;
     *)
       [[ "$key" =~ [[:cntrl:]] ]] && continue

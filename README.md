@@ -22,7 +22,8 @@ all comments to the agent with one key.
 
 - herdr >= 0.9
 - tuicr (with the `tuicr review` CLI)
-- `jq`, `git`, bash >= 4 (on macOS: `brew install bash`)
+- `jq`, `git`, `fzf` (to pick an agent when there are several)
+- bash >= 4 first in herdr's `PATH` (macOS ships 3.2: `brew install bash`)
 - Neovim >= 0.10 (for the Neovim part)
 
 ## Install
@@ -84,7 +85,8 @@ Neovim always works on **one attached tuicr review**. There are two ways in:
 **From tuicr (herdr)**
 
 1. Focus your agent pane and press `prefix+r`. A popup asks for the folder:
-   Enter = the agent's current folder, or type a relative path.
+   it is filled in with the agent's current folder; Enter opens it, or edit it first
+   (a relative path works too).
 2. tuicr opens beside the agent on the uncommitted changes. Comment as usual.
 3. `e` opens the file in Neovim (set `editor = "nvim"` in tuicr's config), already
    attached to this review.
@@ -116,7 +118,8 @@ the workspace, else you pick one on the first send (remembered for the review).
 Files must be tracked by git to take comments (`git add -N <file>` for a new file).
 
 In the folder popup: Enter = open, Esc = cancel, Tab = complete a folder,
-Ctrl+W = delete the last path part, Ctrl+U = clear. The buttons are clickable.
+Ctrl+W = delete the last path part, Ctrl+U = clear, arrows / Ctrl+A / Ctrl+E = move.
+The buttons are clickable.
 
 ## License
 

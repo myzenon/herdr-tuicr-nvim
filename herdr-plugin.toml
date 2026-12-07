@@ -9,13 +9,13 @@ platforms = ["linux", "macos"]
 id = "open"
 title = "Review with tuicr (send comments to the focused agent)"
 contexts = ["global"]
-command = ["/bin/sh", "scripts/open.sh"]
+command = ["scripts/open.sh"]
 
 [[actions]]
 id = "send"
-title = "Send tuicr comments to the agent and clear them (tuicr stays open)"
+title = "Send tuicr comments to the agent"
 contexts = ["global"]
-command = ["bash", "scripts/send.sh"]
+command = ["scripts/send.sh"]
 
 [[panes]]
 id = "ask"
