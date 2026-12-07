@@ -1,0 +1,26 @@
+id = "herdr-tuicr-nvim"
+name = "herdr-tuicr-nvim"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Review with tuicr beside your AI agent; comments from tuicr and nvim are shared and sent to the agent"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "open"
+title = "Review with tuicr (send comments to the focused agent)"
+contexts = ["global"]
+command = ["/bin/sh", "scripts/open.sh"]
+
+[[actions]]
+id = "send"
+title = "Send tuicr comments to the agent and clear them (tuicr stays open)"
+contexts = ["global"]
+command = ["bash", "scripts/send.sh"]
+
+[[panes]]
+id = "ask"
+title = "Review folder"
+placement = "popup"
+width = "60%"
+height = 7
+command = ["scripts/ask.sh"]
