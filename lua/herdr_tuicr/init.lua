@@ -86,7 +86,7 @@ local function session_file(root)
         vars[k] = v:gsub("\\(.)", "%1") -- undo bash %q escaping
       end
     end
-    if vars.root == root and vars.errfile then
+    if vars.root == root and vars.errfile and vim.fn.filereadable(vars.errfile) == 1 then
       for line in io.lines(vars.errfile) do
         slug = line:match("^tuicr%-session: (.+)$") or slug
       end

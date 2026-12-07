@@ -19,8 +19,8 @@ command = ["bash", "scripts/send.sh"]
 
 [[panes]]
 id = "ask"
-title = "Review folder"
+title = "Tuicr"
 placement = "popup"
 width = "60%"
-height = 7
+height = 9
 command = ["scripts/ask.sh"]

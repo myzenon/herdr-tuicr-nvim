@@ -17,7 +17,7 @@ all comments to the agent with one key.
 
 - herdr >= 0.9
 - tuicr (with the `tuicr review` CLI)
-- `jq`, `bash`, `git`
+- `jq`, `git`, bash >= 4 (on macOS: `brew install bash`)
 - Neovim >= 0.10 (for the Neovim part)
 
 ## Install
@@ -79,7 +79,12 @@ opts = {
    `e` opens the file in your editor (set `editor` in tuicr's config).
 3. In Neovim, `<leader>rc` comments on the line or visual range.
 4. Press `prefix+s` in the tuicr pane, or `<leader>rs` in Neovim, to send everything to
-   the agent. The comments are cleared and the agent pane gets focus.
+   the agent. The comments are cleared, the agent pane gets focus, and tuicr stays open.
+5. Quit tuicr to close the pane: `q` keeps your comments in tuicr, `ZZ` / `:wq` sends
+   what is left first.
+
+In the folder popup: Enter = open, Esc = cancel, Tab = complete a folder,
+Ctrl+W = delete the last path part, Ctrl+U = clear. The buttons are clickable.
 
 Comments made in Neovim before tuicr has a session wait in
 `~/.local/state/herdr-tuicr-nvim/pending/` and are sent together with tuicr's.
